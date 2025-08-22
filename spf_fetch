@@ -107,7 +107,7 @@ function get_ips {
 	if [ -n "$spfs" ] ; then
 		ips=$(echo $spfs \
 			      | tr ' ' '\n' \
-			      | egrep "$PROTO" \
+			      | grep -E "$PROTO" \
 			      | cut -d ':' -f 2-
 		   )
 		process_ips $ips
